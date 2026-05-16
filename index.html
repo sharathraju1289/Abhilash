@@ -26,11 +26,12 @@
                 <p>Elite Access</p>
             </div>
             <ul class="nav-links">
-                <li><button class="nav-btn active" data-tab="overview"><i data-lucide="layout-grid"></i> Overview</button></li>
-                <li><button class="nav-btn" data-tab="analytics"><i data-lucide="bar-chart-2"></i> Analytics</button></li>
-                <li><button class="nav-btn" data-tab="settings"><i data-lucide="settings"></i> Settings</button></li>
+                <li><button class="nav-btn active" data-tab="landing"><i data-lucide="home"></i> Landing Page</button></li>
+                <li class="auth-hidden" style="display: none;"><button class="nav-btn" data-tab="overview"><i data-lucide="layout-grid"></i> Overview</button></li>
+                <li class="auth-hidden" style="display: none;"><button class="nav-btn" data-tab="analytics"><i data-lucide="bar-chart-2"></i> Analytics</button></li>
+                <li class="auth-hidden" style="display: none;"><button class="nav-btn" data-tab="settings"><i data-lucide="settings"></i> Settings</button></li>
             </ul>
-            <div class="sidebar-footer">
+            <div class="sidebar-footer auth-hidden" style="display: none;">
                 <div class="upgrade-wrapper" id="upgrade-section">
                     <button class="btn-upgrade" id="btn-upgrade" style="width: 100%;">Upgrade Plan</button>
                 </div>
@@ -46,10 +47,15 @@
 
         <main class="main-content">
             <div class="top-header">
-                <div class="status-badge">
-                    <div class="status-dot"></div>
-                    Live Now
+                <div style="display:flex; gap:1rem; align-items:center; margin-right: auto;">
+                    <button id="header-login-btn" class="btn-primary" style="padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; height: fit-content; margin-top: auto; margin-bottom: auto;">Log In</button>
+                    <button id="header-logout-btn" style="padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.85rem; display: none; background-color: transparent; color: #ea4335; border: 1px solid #ea4335; cursor: pointer; font-weight: 600; height: fit-content; margin-top: auto; margin-bottom: auto;">Log Out</button>
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        Live Now
+                    </div>
                 </div>
+                <button class="icon-btn" id="dark-theme-btn"><i data-lucide="moon"></i></button>
                 <button class="icon-btn"><i data-lucide="bell"></i></button>
                 <div class="avatar" style="width:36px; height:36px; border:none; background-color:var(--surface-3);"><i data-lucide="user" style="width:18px; color:var(--text-primary);"></i></div>
             </div>
@@ -65,13 +71,163 @@
             </div>
 
             <div id="content-area" class="content-wrapper">
+                <!-- Landing Tab -->
+                <section id="landing" class="tab-pane active">
+                    <div class="landing-hero" style="background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') no-repeat center center; background-size: cover;">
+                        <h1 class="hero-title">Welcome to FIT INDIA</h1>
+                        <p class="hero-subtitle">Your journey to peak performance starts here.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--text-primary); font-size: 2rem; margin-bottom: 1.5rem; font-weight: 700; text-align: center;">Choose Your Plan</h2>
+                        <div class="plans-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                            <!-- Starter Plan -->
+                            <div class="plan-card" style="cursor: pointer;" onclick="document.getElementById('upgrade-modal').classList.add('active');">
+                                <div class="plan-header-ui">
+                                    <h3>Starter Plan</h3>
+                                </div>
+                                <div class="plan-price" style="margin-bottom: 1.5rem;">
+                                    <span class="price-val" style="font-size: 3rem; font-weight: 800; color: var(--text-primary); line-height: 1;">$29</span><span class="price-term" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase;">/mo</span>
+                                </div>
+                                <div class="plan-details">
+                                    <div class="detail-item">
+                                        <div class="detail-icon" style="color:var(--text-primary); border-color:var(--border-color);"><i data-lucide="activity"></i></div>
+                                        <div>
+                                            <h4>Gym Access</h4>
+                                            <p>Standard Equipment, Open Hours</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-red-auth" style="margin-top: 1.5rem;">Get Started <span class="arrow-anim">→</span></button>
+                            </div>
+
+                            <!-- Elite Pro Plan -->
+                            <div class="plan-card active-plan" style="cursor: pointer;" onclick="document.getElementById('upgrade-modal').classList.add('active');">
+                                <div class="plan-header-ui">
+                                    <h3>Elite Pro Plan</h3>
+                                </div>
+                                <div class="plan-price" style="margin-bottom: 1.5rem;">
+                                    <span class="price-val" style="font-size: 3rem; font-weight: 800; color: var(--text-primary); line-height: 1;">$59</span><span class="price-term" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase;">/mo</span>
+                                </div>
+                                <div class="plan-details">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i data-lucide="user"></i></div>
+                                        <div>
+                                            <h4>Personal Trainer</h4>
+                                            <p>Marcus "The Mountain" Vance</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-red-auth" style="margin-top: 1.5rem;">Get Started <span class="arrow-anim">→</span></button>
+                            </div>
+
+                            <!-- Beast Mode Tier -->
+                            <div class="plan-card upgrade-plan" style="cursor: pointer;" onclick="document.getElementById('upgrade-modal').classList.add('active');">
+                                <div class="plan-header-ui">
+                                    <h3>Beast Mode Tier</h3>
+                                </div>
+                                <div class="plan-price" style="margin-bottom: 1.5rem;">
+                                    <span class="price-val" style="font-size: 3rem; font-weight: 800; color: var(--accent-secondary); line-height: 1;">$99</span><span class="price-term" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase;">/mo</span>
+                                </div>
+                                <div class="plan-details">
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i data-lucide="zap"></i></div>
+                                        <div>
+                                            <h4>Premium Perks</h4>
+                                            <p>Priority Booking, Private Locker</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-red-auth" style="margin-top: 1.5rem;">Get Started <span class="arrow-anim">→</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="landing-grid">
+                        <div class="equipment-card" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop');">
+                            <div class="equipment-content">
+                                <h3>Free Weights</h3>
+                                <p>Build raw power</p>
+                            </div>
+                        </div>
+                        <div class="equipment-card" style="background-image: url('https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=1470&auto=format&fit=crop');">
+                            <div class="equipment-content">
+                                <h3>Cardio Zone</h3>
+                                <p>Endurance & stamina</p>
+                            </div>
+                        </div>
+                        <div class="equipment-card" style="background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop');">
+                            <div class="equipment-content">
+                                <h3>Strength Racks</h3>
+                                <p>Squat & press</p>
+                            </div>
+                        </div>
+                        <div class="equipment-card" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop');">
+                            <div class="equipment-content">
+                                <h3>Functional</h3>
+                                <p>Kettlebells & core</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="landing-footer">
+                        <div class="footer-columns">
+                            <div class="footer-col">
+                                <h4>ABOUT</h4>
+                                <ul>
+                                    <li><a href="#">Contact Us</a></li>
+                                    <li><a href="#">About Us</a></li>
+                                    <li><a href="#">Careers</a></li>
+                                    <li><a href="#">Press</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-col">
+                                <h4>HELP</h4>
+                                <ul>
+                                    <li><a href="#">Payments</a></li>
+                                    <li><a href="#">Shipping</a></li>
+                                    <li><a href="#">Cancellation & Returns</a></li>
+                                    <li><a href="#">FAQ</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-col">
+                                <h4>POLICY</h4>
+                                <ul>
+                                    <li><a href="#">Return Policy</a></li>
+                                    <li><a href="#">Terms Of Use</a></li>
+                                    <li><a href="#">Security</a></li>
+                                    <li><a href="#">Privacy</a></li>
+                                </ul>
+                            </div>
+                            <div class="footer-col">
+                                <h4>SOCIAL</h4>
+                                <ul>
+                                    <li><a href="#">Facebook</a></li>
+                                    <li><a href="#">Twitter</a></li>
+                                    <li><a href="#">YouTube</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; 2026 FIT INDIA. All rights reserved.</p>
+                        </div>
+                    </footer>
+                </section>
+
                 <!-- Overview Tab -->
-                <section id="overview" class="tab-pane active">
-                    <div class="welcome-banner">
+                <section id="overview" class="tab-pane">
+                    <div class="welcome-banner" style="min-height: 400px; display: flex; align-items: center;">
                         <div class="banner-content">
                             <h1>Morning, User</h1>
-                            <p>Real-time performance metrics for Elite Fitness today.</p>
+                            <p style="color: var(--text-primary);">Real-time performance metrics for Elite Fitness today.</p>
                         </div>
+                    </div>
+
+                    <div class="stat-card" style="padding: 3.5rem; margin-bottom: 2rem;">
+                        <h2 style="color: var(--text-primary); font-size: 2rem; margin-bottom: 1.5rem; font-weight: 700; letter-spacing: -0.5px;">The Beast Philosophy</h2>
+                        <p style="color: var(--text-primary); font-size: 1.25rem; line-height: 1.8; font-weight: 400; max-width: 900px; animation: textFadeIn 2s ease-in-out;">
+                            Welcome to the ultimate proving ground. Here, we believe that true transformation requires <span style="font-weight: 700;">unrelenting dedication</span> and the willingness to push beyond your perceived limits. Our elite facility is designed to strip away distractions and focus entirely on authentic progress. You are not just building muscle; you are forging an <span style="font-weight: 700;">unbreakable mindset</span>. Embrace the grind, master the discipline, and become the most powerful version of yourself.
+                        </p>
                     </div>
 
                     <div class="card-grid">
@@ -79,56 +235,49 @@
                             <div class="card-icon-wrapper"><i data-lucide="star"></i></div>
                             <div class="card-info">
                                 <h3>Elite</h3>
-                                <span class="label">Active Plan</span>
-                                <span class="subtext">Pro Member</span>
+                                <span class="label" style="color: var(--text-primary);">Active Plan</span>
+                                <span class="subtext" style="color: var(--text-primary);">Pro Member</span>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="card-header-flex">
                                 <div class="card-icon-wrapper"><i data-lucide="activity"></i></div>
-                                <span class="badge outline">+3 this week</span>
+                                <span class="badge outline" style="color: var(--text-primary); border-color: var(--text-primary);">+3 this week</span>
                             </div>
                             <div class="card-info">
-                                <h3>143 <span style="color:var(--accent-secondary); font-size:0.8rem;">●</span></h3>
-                                <span class="label">Total Sessions</span>
-                                <span class="subtext">All time</span>
+                                <h3>143 <span style="color:var(--text-primary); font-size:0.8rem;">●</span></h3>
+                                <span class="label" style="color: var(--text-primary);">Total Sessions</span>
+                                <span class="subtext" style="color: var(--text-primary);">All time</span>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="card-header-flex">
                                 <div class="card-icon-wrapper"><i data-lucide="zap"></i></div>
-                                <span class="badge live">Live</span>
+                                <span class="badge live" style="color: var(--text-primary); border-color: var(--text-primary);">Live</span>
                             </div>
                             <div class="card-info">
-                                <h3 id="reward-points-counter">3,865 <span style="color:var(--accent-secondary); font-size:0.8rem;">●</span></h3>
-                                <span class="label">Fit Points</span>
-                                <span class="subtext">Points earned</span>
+                                <h3 id="reward-points-counter">3,865 <span style="color:var(--text-primary); font-size:0.8rem;">●</span></h3>
+                                <span class="label" style="color: var(--text-primary);">Fit Points</span>
+                                <span class="subtext" style="color: var(--text-primary);">Points earned</span>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon-wrapper"><i data-lucide="calendar"></i></div>
                             <div class="card-info">
                                 <h3>Aug 15</h3>
-                                <span class="label">Expiry Date</span>
-                                <span class="subtext">2026</span>
+                                <span class="label" style="color: var(--text-primary);">Expiry Date</span>
+                                <span class="subtext" style="color: var(--text-primary);">2026</span>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="stat-card" style="padding: 3.5rem; margin-top: 1rem;">
-                        <h2 style="color: var(--text-primary); font-size: 2rem; margin-bottom: 1.5rem; font-weight: 700; letter-spacing: -0.5px;">The Beast Philosophy</h2>
-                        <p style="color: var(--accent-secondary); font-size: 1.25rem; line-height: 1.8; font-weight: 400; max-width: 900px;">
-                            Welcome to the ultimate proving ground. Here, we believe that true transformation requires <span style="color: #d32f2f; font-weight: 700;">unrelenting dedication</span> and the willingness to push beyond your perceived limits. Our elite facility is designed to strip away distractions and focus entirely on authentic progress. You are not just building muscle; you are forging an <span style="color: #d32f2f; font-weight: 700;">unbreakable mindset</span>. Embrace the grind, master the discipline, and become the most powerful version of yourself.
-                        </p>
                     </div>
                 </section>
 
                 <!-- Analytics Tab -->
                 <section id="analytics" class="tab-pane">
-                    <div class="stat-card" style="margin-bottom: 1.5rem; display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 3rem 2.5rem; flex-wrap: wrap; gap: 1rem; background: linear-gradient(to right, rgba(17, 17, 17, 0.95) 40%, rgba(17, 17, 17, 0.6) 100%), url('https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=1471&auto=format&fit=crop') no-repeat center center; background-size: cover; border: 1px solid var(--border-color); border-radius: 12px; position: relative;">
+                    <div class="stat-card" style="margin-bottom: 1.5rem; display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 3rem 2.5rem; flex-wrap: wrap; gap: 1rem; background: linear-gradient(to right, rgba(80, 80, 80, 0.85) 30%, rgba(80, 80, 80, 0.4) 100%), url('https://images.unsplash.com/photo-1593079831268-3381b0c1239b?q=80&w=1469&auto=format&fit=crop') no-repeat center center; background-size: cover; border: 1px solid var(--border-color); border-radius: 12px; position: relative;">
                         <div>
-                            <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">Membership Analysis</h3>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">Select a timeframe to update all analytics across the dashboard.</p>
+                            <h3 style="font-size: 1.25rem; font-weight: 600; color: #ffffff; margin-bottom: 0.25rem;">Membership Analysis</h3>
+                            <p style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.85);">Select a timeframe to update all analytics across the dashboard.</p>
                         </div>
                         <div class="toggle-group" id="global-time-toggle">
                             <button class="toggle-btn" data-period="weekly">Weekly</button>
@@ -216,7 +365,7 @@
 
                     <div class="stat-card" style="margin-bottom: 2rem; padding: 2.5rem;">
                         <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem;">
-                            <div class="card-icon-wrapper" style="background-color: rgba(212, 163, 115, 0.15); color: #d4a373; width: 50px; height: 50px; border: 1px solid rgba(212, 163, 115, 0.3);"><i data-lucide="flag"></i></div>
+                            <div class="card-icon-wrapper" style="background-color: rgba(173, 255, 47, 0.15); color: #000000; width: 50px; height: 50px; border: 1px solid rgba(173, 255, 47, 0.3);"><i data-lucide="flag"></i></div>
                             <div>
                                 <h3 style="font-size: 1.3rem; font-weight: 600; color: var(--text-primary);">Your Progress Goals</h3>
                                 <p style="font-size: 0.95rem; color: #888888;">Track your personal milestones</p>
@@ -238,11 +387,11 @@
                             <!-- Weight Loss -->
                             <div class="progress-item">
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
-                                    <span style="font-weight: 500; font-size: 0.95rem; color: var(--text-primary);">Weight Loss</span>
+                                    <span style="font-weight: 500; font-size: 0.95rem; color: #000000;">Weight Loss</span>
                                     <span style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);"><span id="goal-weight-current">4.2</span> <span style="color: #888888; font-weight: 500;">/ <span id="goal-weight-target">5.0</span> kg</span></span>
                                 </div>
                                 <div style="width: 100%; height: 10px; background-color: rgba(255, 255, 255, 0.08); border-radius: 5px; overflow: hidden;">
-                                    <div id="goal-weight-bar" style="width: 84%; height: 100%; background-color: #1F456E; border-radius: 5px; transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);"></div>
+                                    <div id="goal-weight-bar" style="width: 84%; height: 100%; background-color: #CD5700; border-radius: 5px; transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);"></div>
                                 </div>
                             </div>
 
@@ -291,6 +440,18 @@
                                     <span style="font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px;">Session Reminders</span>
                                     <label class="switch">
                                         <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h3>Appearance</h3>
+                            <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px;">Dark Mode</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="settings-dark-mode-toggle">
                                         <span class="slider"></span>
                                     </label>
                                 </div>
@@ -445,6 +606,72 @@
                         <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Book Session</button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Flow Modal -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content auth-modal-content" style="position: relative;">
+            <button id="btn-auth-close" class="close-btn" style="position: absolute; top: 1rem; right: 1rem; z-index: 10;"><i data-lucide="x"></i></button>
+            <!-- Step 1: Login -->
+            <div id="auth-step-1" class="auth-step active">
+                <h2 style="color:var(--text-primary); margin-bottom:1.5rem; font-size:1.8rem;">Welcome Back</h2>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-email" placeholder="Enter your email" class="auth-input">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" placeholder="Enter your password" class="auth-input">
+                </div>
+                <button type="button" id="btn-auth-login" class="btn-primary" style="width: 100%; padding: 1rem; border-radius: 8px; margin-top: 1rem; font-size: 1rem;">Log In</button>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">New user? <span id="btn-show-register" style="color: #d32f2f; font-weight: 700; cursor: pointer;">Register</span></p>
+                </div>
+            </div>
+
+            <!-- Step 2: Register -->
+            <div id="auth-step-2" class="auth-step">
+                <h2 style="color:var(--text-primary); margin-bottom:1.5rem; font-size:1.8rem;">Create Account</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="John Doe" class="auth-input">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="reg-mobile" placeholder="+1 234 567 8900" class="auth-input">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" placeholder="john@example.com" class="auth-input">
+                </div>
+                <button type="button" id="btn-get-started" class="btn-red-auth">Get Started <span class="arrow-anim">→</span></button>
+            </div>
+
+            <!-- Step 3: OTP -->
+            <div id="auth-step-3" class="auth-step">
+                <h2 style="color:var(--text-primary); margin-bottom:1.5rem; font-size:1.8rem;">Verification</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">We've sent a 4-digit code to your email.</p>
+                <div class="form-group">
+                    <label>Enter OTP</label>
+                    <input type="text" id="reg-otp" placeholder="1 2 3 4" maxlength="4" class="auth-input otp-input" style="text-align:center; font-size: 1.5rem; letter-spacing: 10px;">
+                </div>
+                <button type="button" id="btn-otp-next" class="btn-red-auth" style="margin-top: 1rem;">Next</button>
+            </div>
+
+            <!-- Step 4: Password -->
+            <div id="auth-step-4" class="auth-step">
+                <h2 style="color:var(--text-primary); margin-bottom:1.5rem; font-size:1.8rem;">Set Password</h2>
+                <div class="form-group">
+                    <label>Create Password</label>
+                    <input type="password" id="reg-pass1" placeholder="Minimum 8 characters" class="auth-input">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="reg-pass2" placeholder="Re-enter password" class="auth-input">
+                </div>
+                <button type="button" id="btn-auth-save" class="btn-red-auth" style="margin-top: 1rem;">Save & Continue</button>
             </div>
         </div>
     </div>

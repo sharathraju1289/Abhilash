@@ -72,4 +72,122 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Auth Modal Logic
+    const authModal = document.getElementById('auth-modal');
+    if (authModal) {
+        // Auto trigger after 12 seconds
+        setTimeout(() => {
+            authModal.classList.add('active');
+        }, 12000);
+
+        const btnAuthClose = document.getElementById('btn-auth-close');
+        if (btnAuthClose) {
+            btnAuthClose.addEventListener('click', () => {
+                authModal.classList.remove('active');
+            });
+        }
+
+        const btnShowRegister = document.getElementById('btn-show-register');
+        const btnGetStarted = document.getElementById('btn-get-started');
+        const btnOtpNext = document.getElementById('btn-otp-next');
+        const btnAuthSave = document.getElementById('btn-auth-save');
+        const btnAuthLogin = document.getElementById('btn-auth-login');
+        const headerLoginBtn = document.getElementById('header-login-btn');
+        const headerLogoutBtn = document.getElementById('header-logout-btn');
+
+        if (headerLoginBtn) {
+            headerLoginBtn.addEventListener('click', () => {
+                authModal.classList.add('active');
+            });
+        }
+
+        if (headerLogoutBtn) {
+            headerLogoutBtn.addEventListener('click', () => {
+                headerLogoutBtn.style.display = 'none';
+                if (headerLoginBtn) headerLoginBtn.style.display = 'inline-block';
+                
+                const navLanding = document.getElementById('nav-landing');
+                if (navLanding) navLanding.style.display = '';
+
+                const authHiddenItems = document.querySelectorAll('.auth-hidden');
+                authHiddenItems.forEach(item => {
+                    item.style.display = 'none';
+                });
+
+                const landingTabBtn = document.querySelector('.nav-btn[data-tab="landing"]');
+                if (landingTabBtn) landingTabBtn.click();
+            });
+        }
+
+
+        const step1 = document.getElementById('auth-step-1');
+        const step2 = document.getElementById('auth-step-2');
+        const step3 = document.getElementById('auth-step-3');
+        const step4 = document.getElementById('auth-step-4');
+
+        const completeLogin = () => {
+            authModal.classList.remove('active');
+            
+            if (headerLoginBtn) headerLoginBtn.style.display = 'none';
+            if (headerLogoutBtn) headerLogoutBtn.style.display = 'inline-block';
+
+            // Hide landing page nav item
+            const navLanding = document.getElementById('nav-landing');
+            if (navLanding) navLanding.style.display = 'none';
+
+            // Show hidden nav items
+            const authHiddenItems = document.querySelectorAll('.auth-hidden');
+            authHiddenItems.forEach(item => {
+                item.style.display = '';
+            });
+
+            // Route to overview
+            const overviewTabBtn = document.querySelector('.nav-btn[data-tab="overview"]');
+            if (overviewTabBtn) {
+                overviewTabBtn.click();
+            }
+        };
+
+        if (btnAuthLogin) {
+            btnAuthLogin.addEventListener('click', completeLogin);
+        }
+
+        if (btnShowRegister) {
+            btnShowRegister.addEventListener('click', () => {
+                step1.classList.remove('active');
+                step2.classList.add('active');
+            });
+        }
+
+        if (btnGetStarted) {
+            btnGetStarted.addEventListener('click', () => {
+                step2.classList.remove('active');
+                step3.classList.add('active');
+            });
+        }
+
+        if (btnOtpNext) {
+            btnOtpNext.addEventListener('click', () => {
+                step3.classList.remove('active');
+                step4.classList.add('active');
+            });
+        }
+
+        if (btnAuthSave) {
+            btnAuthSave.addEventListener('click', completeLogin);
+        }
+    }
+
+    // Dark Mode Toggle Logic
+    const darkModeToggle = document.getElementById('settings-dark-mode-toggle');
+    if (darkModeToggle) {
+        darkModeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                document.body.classList.add('dark-theme');
+            } else {
+                document.body.classList.remove('dark-theme');
+            }
+        });
+    }
 });
